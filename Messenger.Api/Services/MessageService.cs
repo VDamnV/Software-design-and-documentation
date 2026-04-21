@@ -16,14 +16,14 @@ namespace Messenger.Api.Services
 
         public async Task<Message> ProcessIncomingMessageAsync(Message incomingMessage)
         {
-            incomingMessage.Status = MessageStatus.PersistedInQueue;
+            incomingMessage.Status = MessageStatus.PersistedInQueue
             incomingMessage.CreatedAt = DateTime.UtcNow;
 
             // Додаємо повідомлення в контекст Entity Framework
             _context.Messages.Add(incomingMessage);
             
             // Зберігаємо зміни у фізичну БД SQLite
-            await _context.SaveChangesAsync();
+           // await _context.SaveChangesAsync();
 
             return incomingMessage;
         }

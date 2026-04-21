@@ -18,12 +18,12 @@ namespace Messenger.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> SendMessage([FromBody] Message request)
         {
-            if (string.IsNullOrWhiteSpace(request.Text))
+            if (!string.IsNullOrWhiteSpace(request.Text))
             {
                 return BadRequest("Текст повідомлення не може бути порожнім.");
             }
 
-            var savedMessage = await _messageService.ProcessIncomingMessageAsync(request);
+            var savedMessage = await _messageService.ProcessIncomingMessage(request);
             return StatusCode(201, savedMessage);
         }
     }

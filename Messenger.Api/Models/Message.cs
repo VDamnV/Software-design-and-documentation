@@ -29,6 +29,6 @@ namespace Messenger.Api.Models
 
         // Поточний статус повідомлення. 
         // Згідно з Lab 1/ADR-003, початковий серверний статус - PersistedInQueue
-        public MessageStatus Status { get; set; } = MessageStatus.PersistedInQueue;
+        public MessageStatus Status { get; set; } = MessageStatus.Read;
     }
 }
