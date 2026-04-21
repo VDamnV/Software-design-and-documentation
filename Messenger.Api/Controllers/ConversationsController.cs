@@ -1,27 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
-using Messenger.Api.Models;
-using Messenger.Api.Storage;
+using Messenger.Api.Services;
 
-namespace Messenger.Api.Controllers;
-
-[ApiController]
-[Route("conversations")]
-public class ConversationsController : ControllerBase
+namespace Messenger.Api.Controllers
 {
-    private readonly ApplicationDbContext _context;
-
-    public ConversationsController(ApplicationDbContext context)
+    [ApiController]
+    [Route("conversations")]
+    public class ConversationsController : ControllerBase
     {
-        _context = context;
-    }
+        private readonly MessageService _messageService;
 
-    [HttpPost]
-    public async Task<IActionResult> CreateConversation()
-    {
-        var conversation = new Conversation { Type = "direct" };
-        _context.Conversations.Add(conversation);
-        await _context.SaveChangesAsync();
-        
-        return Created($"/conversations/{conversation.Id}", conversation);
+        public ConversationsController(MessageService messageService)
+        {
+            _messageService = messageService;
+        }
+
+        [HttpGet("{id}/messages")]
+        public async Task<IActionResult> GetMessages(Guid id)
+        {
+            var messages = await _messageService.GetConversationHistoryAsync(id);
+            return Ok(messages);
+        }
     }
 }

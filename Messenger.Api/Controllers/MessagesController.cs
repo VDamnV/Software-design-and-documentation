@@ -1,51 +1,30 @@
 using Microsoft.AspNetCore.Mvc;
+using Messenger.Api.Models;
 using Messenger.Api.Services;
 
-namespace Messenger.Api.Controllers;
-
-[ApiController]
-[Route("messages")]
-public class MessagesController : ControllerBase
+namespace Messenger.Api.Controllers
 {
-    private readonly MessageService _messageService;
-
-    public MessagesController(MessageService messageService)
+    [ApiController]
+    [Route("[controller]")] 
+    public class MessagesController : ControllerBase
     {
-        _messageService = messageService;
-    }
+        private readonly MessageService _messageService;
 
-    [HttpPost]
-    public async Task<IActionResult> SendMessage([FromBody] SendMessageDto request)
-    {
-        try
+        public MessagesController(MessageService messageService)
         {
-            var message = await _messageService.SendMessageAsync(
-                request.SenderId, 
-                request.ConversationId, 
-                request.Text
-            );
-            
-            return Created($"/conversations/{message.ConversationId}/messages", message);
+            _messageService = messageService;
         }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { Error = ex.Message });
-        }
-    }
 
-    [HttpGet("/conversations/{conversationId}/messages")]
-    public async Task<IActionResult> GetMessages(string conversationId)
-    {
-        try
+        [HttpPost]
+        public async Task<IActionResult> SendMessage([FromBody] Message request)
         {
-            var messages = await _messageService.GetMessagesAsync(conversationId);
-            return Ok(messages);
-        }
-        catch (ArgumentException ex)
-        {
-            return NotFound(new { Error = ex.Message });
+            if (string.IsNullOrWhiteSpace(request.Text))
+            {
+                return BadRequest("Текст повідомлення не може бути порожнім.");
+            }
+
+            var savedMessage = await _messageService.ProcessIncomingMessageAsync(request);
+            return StatusCode(201, savedMessage);
         }
     }
 }
-
-public record SendMessageDto(string SenderId, string ConversationId, string Text);
