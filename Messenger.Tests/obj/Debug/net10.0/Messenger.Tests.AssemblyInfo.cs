@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Messenger.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb18d87c730613db9f07b7bed3c88ade6e51a8e6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ecf21ffae8d0dcf1e829334e52b193bf91ceb8a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Messenger.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Messenger.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
